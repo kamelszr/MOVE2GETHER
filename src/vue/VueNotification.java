@@ -10,6 +10,7 @@ public class VueNotification implements Observateur {
 
     public void actualise() {
         // TODO
+    	//Reservation rahi deja t'actualisi nta brk dir l'affichage
     }
 
 }

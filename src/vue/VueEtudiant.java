@@ -10,6 +10,7 @@ public class VueEtudiant {
 
     public String afficheMenu() {
         // TODO
+    	//Mahio rani dayer : // 1 = Connexion | 2 = Inscription | 0 = Quitter  .so matchi m3aya
         return null;
     }
 

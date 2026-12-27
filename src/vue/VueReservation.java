@@ -10,6 +10,7 @@ public class VueReservation {
 
     public String afficheMenu() {
         // TODO
+    	// Mahio matchini // 1 = Réserver | 2 = Mes réservations | 3 = Annuler | 4 = Gérer demandes | 5 = Noter | 0 = Retour
         return null;
     }
 
