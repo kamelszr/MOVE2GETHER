@@ -1,24 +1,18 @@
 package modele;
 
-// Responsable : Kamel
+
 public class Etudiant {
+    private String matricule;
+    private String nom;
+    private String telephone;
+
     public Etudiant(String matricule, String nom, String telephone) {
-        // TODO
+        this.matricule = matricule;
+        this.nom = nom;
+        this.telephone = telephone;
     }
 
-    public String getMatricule() {
-        // TODO
-        return null;
-    }
-
-    public String getNom() {
-        // TODO
-        return null;
-    }
-
-    public String getTelephone() {
-        // TODO
-        return null;
-    }
-
+    public String getMatricule() { return matricule; }
+    public String getNom() { return nom; }
+    public String getTelephone() { return telephone; }
 }
