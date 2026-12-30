@@ -9,7 +9,7 @@ import modele.Trajet;
 import vue.VueNotification;
 import vue.VueReservation;
 
-// Responsable : Nazzim
+// Responsable : Nazim
 public class ControleurReservation {
     private final VueReservation vue;
 
@@ -23,8 +23,8 @@ public class ControleurReservation {
         }
 
         BaseDonnees bd = BaseDonnees.instance();
-        if (bd ==null) {
-            vue.affiche("Erreur:BDD non existante");
+        if (bd == null) {
+            vue.affiche("Erreur BDD non existante");
             return;
         }
 
@@ -69,39 +69,37 @@ public class ControleurReservation {
             Trajet t = disponibles.get(i);
             String depart = (t.getItineraire() != null) ? t.getItineraire().getDepart() : "?";
             String conducteur = (t.getConducteur() != null) ? t.getConducteur().getNom() : "?";
-            vue.affiche((i + 1) + ". Départ : " + depart
+            vue.affiche((i + 1) + ". Depart : " + depart
                     + " | Date : " + t.getDate()
                     + " | Conducteur : " + conducteur
                     + " | Prix : " + String.format("%.2f", t.getPrix()) + " DA"
                     + " | Places : " + t.placesRestantes());
         }
 
-        int index = lireIndex("Numero du trajet à réserver (0 pour annuler) : ", disponibles.size());
+        int index = lireIndex("Numero du trajet a reserver (0 pour annuler) : ", disponibles.size());
         if (index == -1) {
             return;
         }
 
         Trajet choisi = disponibles.get(index);
-        Reservation r = choisi.reserver(passager);
-        if (r == null) {
-            vue.affiche("Impossible de reserver ce trajet");
-            return;
+        try {
+            Reservation r = choisi.reserver(passager);
+            VueNotification notifPassager = new VueNotification(r, passager.getNom());
+            r.ajoute(notifPassager);
+            if (choisi.getConducteur() != null) {
+                VueNotification notifConducteur = new VueNotification(r, choisi.getConducteur().getNom());
+                r.ajoute(notifConducteur);
+            }
+            vue.affiche("Demande de reservation envoyee (etat : " + r.getEtat() + ")");
+        } catch (IllegalStateException e) {
+            vue.affiche("Impossible de reserver : " + e.getMessage());
         }
-
-        VueNotification notifPassager = new VueNotification(r, passager.getNom());
-        r.ajoute(notifPassager);
-        if (choisi.getConducteur() != null) {
-            VueNotification notifConducteur = new VueNotification(r, choisi.getConducteur().getNom());
-            r.ajoute(notifConducteur);
-        }
-
-        vue.affiche("Demande de reservation envoyee (etat : " + r.getEtat() + ").");
     }
 
     private void afficherMesReservations(BaseDonnees bd, Etudiant passager) {
         List<Reservation> mesRes = getReservationsPassager(bd, passager);
         if (mesRes.isEmpty()) {
-            vue.affiche("Vous avez aucune reservation.");
+            vue.affiche("Vous avez aucune reservation");
             return;
         }
 
@@ -119,7 +117,7 @@ public class ControleurReservation {
         }
 
         if (annulables.isEmpty()) {
-            vue.affiche("Aucune reservation annulable.");
+            vue.affiche("Aucune reservation annulable");
             return;
         }
 
@@ -127,13 +125,17 @@ public class ControleurReservation {
             vue.affiche((i + 1) + ". " + annulables.get(i));
         }
 
-        int index = lireIndex("Numero de la réservation à annuler (0 pour retour) : ", annulables.size());
+        int index = lireIndex("Numero de la reservation a annuler (0 pour retour) : ", annulables.size());
         if (index == -1) {
             return;
         }
 
-        annulables.get(index).annuler();
-        vue.affiche("Reservation annulee.");
+        try {
+            annulables.get(index).annuler();
+            vue.affiche("Reservation annulee");
+        } catch (IllegalStateException e) {
+            vue.affiche("Erreur : " + e.getMessage());
+        }
     }
 
     private void traiterDemandesConducteur(BaseDonnees bd, Etudiant conducteur) {
@@ -161,7 +163,7 @@ public class ControleurReservation {
             vue.affiche((i + 1) + ". " + enAttente.get(i));
         }
 
-        int index = lireIndex("Num de la demande à traiter (0 pour retour) : ", enAttente.size());
+        int index = lireIndex("Numero de la demande a traiter (0 pour retour) : ", enAttente.size());
         if (index == -1) {
             return;
         }
@@ -172,44 +174,48 @@ public class ControleurReservation {
             return;
         }
 
-        switch (action.trim()) {
-            case "1" -> {
-                cible.accepter();
-                vue.affiche("Reservation acceptee.");
+        try {
+            switch (action.trim()) {
+                case "1" -> {
+                    cible.accepter();
+                    vue.affiche("Reservation acceptee");
+                }
+                case "2" -> {
+                    cible.refuser();
+                    vue.affiche("Reservation refusee");
+                }
+                default -> vue.affiche("Action annulee");
             }
-            case "2" -> {
-                cible.refuser();
-                vue.affiche("Reservation refusee.");
-            }
-            default -> vue.affiche("Action annulee.");
+        } catch (IllegalStateException e) {
+            vue.affiche("Erreur : " + e.getMessage());
         }
     }
 
     private void noterTrajet(BaseDonnees bd, Etudiant passager) {
-        List<Reservation> terminees = new ArrayList<>();
+        List<Reservation> aNoter = new ArrayList<>();
         for (Reservation r : getReservationsPassager(bd, passager)) {
-            if (Reservation.TERMINEE.equals(r.getEtat()) && r.getTrajet() != null) {
-                terminees.add(r);
+            if (Reservation.TERMINEE.equals(r.getEtat()) && r.getAvis() == null && r.getTrajet() != null) {
+                aNoter.add(r);
             }
         }
 
-        if (terminees.isEmpty()) {
+        if (aNoter.isEmpty()) {
             vue.affiche("Aucun trajet termine a noter");
             return;
         }
 
-        for (int i = 0; i < terminees.size(); i++) {
-            vue.affiche((i + 1) + ". " + terminees.get(i));
+        for (int i = 0; i < aNoter.size(); i++) {
+            vue.affiche((i + 1) + ". " + aNoter.get(i));
         }
 
-        int index = lireIndex("Numero du trajet à noter (0 pour retour) : ", terminees.size());
+        int index = lireIndex("Numero du trajet a noter (0 pour retour) : ", aNoter.size());
         if (index == -1) {
             return;
         }
 
         int note;
         try {
-            note = Integer.parseInt(vue.demande("Note (1 à 5) : ").trim());
+            note = Integer.parseInt(vue.demande("Note (1 a 5) : ").trim());
         } catch (Exception e) {
             vue.affiche("Note invalide!");
             return;
@@ -221,8 +227,12 @@ public class ControleurReservation {
         }
 
         String commentaire = vue.demande("Commentaire : ");
-        terminees.get(index).getTrajet().noter(passager, note, commentaire != null ? commentaire.trim() : "");
-        vue.affiche("Merci ! Votre avis a ete enregistre");
+        try {
+            aNoter.get(index).getTrajet().noter(passager, note, commentaire != null ? commentaire.trim() : "");
+            vue.affiche("Merci ! Votre avis a ete enregistre");
+        } catch (IllegalStateException | IllegalArgumentException e) {
+            vue.affiche("Erreur : " + e.getMessage());
+        }
     }
 
     private List<Reservation> getReservationsPassager(BaseDonnees bd, Etudiant passager) {
