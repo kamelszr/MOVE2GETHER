@@ -1,6 +1,6 @@
 package modele;
 
-// Responsable : Youcef, puis Nazim (Observateur)
+// Responsable : Youcef
 // La demande d'un passager pour un trajet
 public class Reservation extends Sujet {
     public static final String EN_ATTENTE = "en attente";

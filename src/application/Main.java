@@ -10,7 +10,6 @@ import vue.VueReservation;
 import vue.VueTrajet;
 
 // Responsable : Nazim et Youcef
-//faire test apres l'ajout t3 les vues t3 mahio
 public class Main {
     public static void main(String[] args) {
         Scanner clavier = new Scanner(System.in);
@@ -23,6 +22,9 @@ public class Main {
         ControleurTrajet controleurTrajet = new ControleurTrajet(vueTrajet);
         ControleurReservation controleurReservation = new ControleurReservation(vueReservation);
 
+        
+        
+        
         System.out.println("=== Move2gether - Covoiturage USTHB ===");
 
         boolean actif = true;
@@ -54,6 +56,7 @@ public class Main {
                         System.out.println("Deconnexion reussie");
                         sessionActive = false;
                     }
+                    
                     case "0" -> {
                         sessionActive = false;
                         actif = false;
@@ -63,7 +66,9 @@ public class Main {
             }
         }
 
-        System.out.println("Arrivedereci !");
+        
+        
+        System.out.println("Arrivederci !");
         clavier.close();
     }
 }

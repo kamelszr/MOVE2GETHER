@@ -11,7 +11,7 @@ public class VueReservation {
     }
 
     public String afficheMenu() {
-        // TODO public String afficheMenu() {
+       
         System.out.println("1. Réserver 2. Mes réservations 3. Annuler "
                 + "4. Gérer demandes 5. Noter 0. Retour");
         return demande("Votre choix");
@@ -19,7 +19,7 @@ public class VueReservation {
     
 
     public String demande(String question) {
-        System.out.print(question + " : ");
+        System.out.print(question );
         return clavier.nextLine();
     }
 

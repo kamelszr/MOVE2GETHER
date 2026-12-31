@@ -17,7 +17,7 @@ public class VueEtudiant {
 
 
        public String demande(String question) {
-        System.out.print(question + " : ");
+        System.out.print(question );
         return clavier.nextLine();       
     }
     

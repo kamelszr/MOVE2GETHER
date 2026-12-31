@@ -8,7 +8,7 @@ public class VueNotification implements Observateur {
     private String destinataire;
     
     public VueNotification(Reservation reservation, String destinataire) {
-        // TODO
+       
         this.reservation = reservation;
         this.destinataire = destinataire;
     }
