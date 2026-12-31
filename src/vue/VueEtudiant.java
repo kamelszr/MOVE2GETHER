@@ -2,7 +2,7 @@ package vue;
 
 import java.util.Scanner;
 
-// Responsable : Mahio
+
 public class VueEtudiant {
      private Scanner clavier;
 
