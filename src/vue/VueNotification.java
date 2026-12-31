@@ -2,7 +2,7 @@ package vue;
 
 import modele.Reservation;
 
-// Responsable : Mahio
+
 public class VueNotification implements Observateur {
      private Reservation reservation;
     private String destinataire;
