@@ -1,29 +1,32 @@
 package modele;
 
-// Responsable : Mehdi
+// Un seul morceau de route (la feuille du Composite)
 public class Etape extends ElementTrajet {
+    private String depart;
+    private String arrivee;
+    private double km;
+    private int minutes;
+
     public Etape(String depart, String arrivee, double km, int minutes) {
-        // TODO
+        this.depart = depart;
+        this.arrivee = arrivee;
+        this.km = km;
+        this.minutes = minutes;
     }
 
-    public String getDepart() {
-        // TODO
-        return null;
-    }
+    @Override
+    public String getDepart() { return depart; }
 
-    public double calculeDistance() {
-        // TODO
-        return 0;
-    }
+    @Override
+    public double calculeDistance() { return km; }
 
-    public int calculeDuree() {
-        // TODO
-        return 0;
-    }
+    @Override
+    public int calculeDuree() { return minutes; }
 
-    public boolean ajoute(ElementTrajet e) {
-        // TODO
-        return false;
-    }
+    // Une étape ne contient rien, donc on ne peut rien lui ajouter
+    @Override
+    public boolean ajoute(ElementTrajet e) { return false; }
 
+    @Override
+    public String toString() { return depart + " -> " + arrivee; }
 }
